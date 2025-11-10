@@ -1,0 +1,15 @@
+{
+  "name": "phone",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "basic" : "file:../../commons/basic",
+    "home1" : "file:../../feature/home1",
+    "control2" : "file:../../feature/control2",
+    "chat3" : "file:../../feature/chat3",
+    "my4" : "file:../../feature/my4",
+  }
+}
