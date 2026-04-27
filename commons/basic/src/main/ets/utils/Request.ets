@@ -5,7 +5,7 @@ import { promptAction } from "@kit.ArkUI"
 import { LogUtil } from './Log'
 
 
-export const baseURL = ""
+export const baseURL = "https://jsonplaceholder.typicode.com"
 
 
 // 2、创建 axios 实例
@@ -22,7 +22,7 @@ axiosInstance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   // 通过请求头将 token 发送至后台
   const token = auth.GetUser().token
   if (token) {
-    config.headers.Authorization = "Bearer" + token
+    config.headers.Authorization = "Bearer " + token
   }
   return config
 },(error: AxiosError) => {
@@ -67,9 +67,9 @@ axiosInstance.interceptors.response.use((response: AxiosResponse) => {
 
 // 5、自定义并封装请求方法
 export interface HttpResponse<T> {
-  code: string,
-  msg: string,
-  result: T
+  code: string | number,
+  message?: string,
+  data: T
 }
 
 export type ResponseType<T> = AxiosResponse<HttpResponse<T>>

@@ -15,3 +15,28 @@ export { LogUtil } from './src/main/ets/utils/Log'
 export { RkUser } from './src/main/ets/viewmodel/index'
 
 export { auth } from './src/main/ets/utils/Auth'
+
+export { EventListApi } from './src/main/ets/api/event/EventListApi'
+
+export { EventDetailApi } from './src/main/ets/api/event/EventDetailApi'
+
+export { fetchEventListLogEvent } from './src/main/ets/events/EventApiLogEvent'
+
+export {
+  EventCategory,
+  EventListItem,
+  EventDetailListItem,
+  EventDetail,
+  EventAnalysis,
+  EventProgress,
+  EventStatistics,
+  AddAnalysisBody,
+  AddProgressBody,
+  EventCategoryCreateBody,
+  EventCreateBody,
+  EventUpdateBody,
+  EventListQuery,
+  EventDetailCreateBody,
+  EventDetailQuery,
+  PageData
+} from './src/main/ets/api/event/EventTypes'

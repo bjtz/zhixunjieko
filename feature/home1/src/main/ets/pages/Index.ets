@@ -1,4 +1,4 @@
-import { WidthBreakpointType,BreakPointType, BreakPointConstants, LoggerUtil } from 'basic';
+import { WidthBreakpointType,BreakPointType, BreakPointConstants, LoggerUtil, fetchEventListLogEvent } from 'basic';
 
 
 @Entry
@@ -6,14 +6,19 @@ import { WidthBreakpointType,BreakPointType, BreakPointConstants, LoggerUtil } f
 export struct HomeIndex {
   @State message: string = 'Hello World';
 
+  async onFetchData(): Promise<void> {
+    await fetchEventListLogEvent()
+  }
+
   build() {
     Row() {
       Column() {
         Text(this.message)
           .fontSize($r('app.float.page_text_font_size'))
           .fontWeight(FontWeight.Bold)
-          .onClick(() => {
+          .onClick(async () => {
             this.message = 'Welcome';
+            await this.onFetchData()
           })
       }
       .width('100%')
